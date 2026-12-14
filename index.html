@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VladSuo • Matchups Challenger de Vladimir, Yone y Yasuo</title>
+    <meta
+      name="description"
+      content="Guía interactiva estilo Champion Select de VladSuo (Challenger LAS / BR): matchups, runas, builds, cooldowns in-game, cuentas OP.GG y stream en Twitch."
+    />
+    <meta name="theme-color" content="#07080E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-champion="vladimir">
+    <!-- Fondo dinámico con Splash Art del campeón activo -->
+    <div class="backdrop-layer" aria-hidden="true">
+      <div id="splash-backdrop" class="splash-backdrop"></div>
+      <div class="backdrop-vignette"></div>
+      <div class="backdrop-grid"></div>
+    </div>
+
+    <!-- Barra superior estilo Cliente LoL / Hextech -->
+    <header class="top-header">
+      <div class="header-inner">
+        <a href="#vladimir" class="brand-lockup" aria-label="Inicio VladSuo">
+          <span class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon
+                points="32,3 58,18 58,46 32,61 6,46 6,18"
+                fill="rgba(14,17,27,0.9)"
+                stroke="#C89B3C"
+                stroke-width="2.5"
+              />
+              <path
+                d="M17 47L47 17M47 47L17 17"
+                stroke="#F0E6D2"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M14 44L20 50M50 44L44 50"
+                stroke="#C89B3C"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M32 13C32 13 42 26 42 34C42 39.5 37.5 44 32 44C26.5 44 22 39.5 22 34C22 26 32 13 32 13Z"
+                fill="url(#bloodGrad)"
+                stroke="#C89B3C"
+                stroke-width="1.8"
+              />
+              <defs>
+                <linearGradient id="bloodGrad" x1="32" y1="13" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#EF4444" />
+                  <stop offset="1" stop-color="#7F1D1D" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">VLADSUO</span>
+            <span class="brand-sub">
+              <span>CHALLENGER LAS / BR</span>
+              <span id="patch-badge" class="patch-pill">Parche 15.1</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- Selector de Campeón Principal -->
+        <nav class="champ-switcher" aria-label="Elegir campeón de VladSuo">
+          <button type="button" class="champ-tab is-active" data-champ="vladimir">
+            <img id="tab-img-vladimir" alt="Vladimir" />
+            <span class="champ-tab-info">
+              <span class="champ-tab-name">Vladimir</span>
+              <span class="champ-tab-count" id="count-vladimir">30</span>
+            </span>
+          </button>
+          <button type="button" class="champ-tab" data-champ="yone">
+            <img id="tab-img-yone" alt="Yone" />
+            <span class="champ-tab-info">
+              <span class="champ-tab-name">Yone</span>
+              <span class="champ-tab-count" id="count-yone">30</span>
+            </span>
+          </button>
+          <button type="button" class="champ-tab" data-champ="yasuo">
+            <img id="tab-img-yasuo" alt="Yasuo" />
+            <span class="champ-tab-info">
+              <span class="champ-tab-name">Yasuo</span>
+              <span class="champ-tab-count" id="count-yasuo">30</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- Controles rápidos -->
+        <div class="header-actions">
+          <button
+            type="button"
+            id="ingame-toggle"
+            class="hud-btn"
+            aria-pressed="false"
+            title="Activar vista rápida de Cooldowns y Runas para partida en curso"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Modo In-Game</span>
+          </button>
+
+          <button type="button" id="skins-btn" class="hud-btn" title="Cambiar Splash Art del fondo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>Skins</span>
+          </button>
+
+          <a href="#opgg-hub" class="hud-btn hud-btn-gold">
+            <span>OP.GG</span>
+          </a>
+
+          <a
+            href="https://www.twitch.tv/vladsuo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hud-btn hud-btn-twitch"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4 2L2 6v14h5v3h3l3-3h4l5-5V2H4zm16 12l-3 3h-5l-3 3v-3H5V4h15v10zm-4-6h-2v5h2V8zm-5 0H9v5h2V8z" />
+            </svg>
+            <span>Twitch</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- Cinta de identidad del campeón activo -->
+      <section class="champ-identity-bar" aria-label="Resumen del campeón seleccionado">
+        <div class="identity-left">
+          <span class="identity-kicker" id="active-champ-title">El Segador Carmesí</span>
+          <p class="identity-playstyle" id="active-champ-playstyle"></p>
+        </div>
+        <div class="identity-tags" id="active-champ-tags"></div>
+      </section>
+
+      <!-- Workspace principal estilo Champion Select -->
+      <section class="champ-select-grid" aria-label="Selector de matchups">
+        <!-- Columna izquierda: Roster de rivales -->
+        <aside class="panel enemy-roster-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Selección de Rival</h2>
+              <p class="panel-subtitle" id="roster-counter">Mostrando 30 matchups</p>
+            </div>
+            <div class="sort-wrap">
+              <label for="sort-select" class="sr-only">Ordenar rivales</label>
+              <select id="sort-select" class="hex-select">
+                <option value="alpha">Orden: A - Z</option>
+                <option value="hardest">Más difícil primero</option>
+                <option value="easiest">Más fácil primero</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-box-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              type="search"
+              id="enemy-search"
+              class="hex-input"
+              placeholder="Buscar campeón rival... (pulsa /)"
+              autocomplete="off"
+            />
+            <button type="button" id="clear-search" class="clear-search-btn" title="Limpiar búsqueda" hidden>
+              ✕
+            </button>
+          </div>
+
+          <!-- Filtros rápidos -->
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-label="Filtrar por línea o favoritos">
+              <button type="button" class="filter-pill is-active" data-lane="all">Todos</button>
+              <button type="button" class="filter-pill" data-lane="fav">★ Favoritos</button>
+              <button type="button" class="filter-pill" data-lane="Mid">Mid</button>
+              <button type="button" class="filter-pill" data-lane="Top">Top</button>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filtrar por dificultad">
+              <button type="button" class="filter-pill diff-chip" data-diff="all">Dificultad: Todas</button>
+              <button type="button" class="filter-pill diff-chip" data-diff="easy">Fácil (1-2)</button>
+              <button type="button" class="filter-pill diff-chip" data-diff="skill">Skill (3)</button>
+              <button type="button" class="filter-pill diff-chip" data-diff="hard">Difícil (4-5)</button>
+            </div>
+          </div>
+
+          <!-- Grid de campeones rivales -->
+          <div id="enemy-grid" class="enemy-grid" role="listbox" aria-label="Lista de campeones rivales"></div>
+          <div id="enemy-empty" class="empty-state" hidden>
+            <p>No se encontraron rivales con esos filtros.</p>
+            <button type="button" id="reset-filters-btn" class="hud-btn hud-btn-gold">Restablecer filtros</button>
+          </div>
+        </aside>
+
+        <!-- Columna derecha: Guía detallada del Matchup -->
+        <section class="panel matchup-detail-panel" id="matchup-detail-panel" aria-live="polite">
+          <!-- Contenido renderizado dinámicamente por app.js -->
+        </section>
+      </section>
+
+      <!-- Sección Twitch & Cuentas OP.GG de VladSuo -->
+      <section id="opgg-hub" class="community-hub" aria-label="Stream de Twitch y cuentas OP.GG de VladSuo">
+        <div class="hub-grid">
+          <!-- Tarjeta Twitch -->
+          <article class="panel twitch-panel">
+            <div class="panel-header">
+              <div>
+                <span class="hub-kicker">STREAM EN VIVO</span>
+                <h2 class="panel-title">VladSuo en Twitch</h2>
+              </div>
+              <a
+                href="https://www.twitch.tv/vladsuo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hud-btn hud-btn-twitch"
+              >
+                <span>Abrir twitch.tv/vladsuo ↗</span>
+              </a>
+            </div>
+            <div id="twitch-embed-slot" class="twitch-embed-slot"></div>
+            <p class="twitch-caption">
+              Aprende micro-mecánicas de Vladimir, Yone y Yasuo viendo las partidas en directo en Challenger LAS y BR.
+            </p>
+          </article>
+
+          <!-- Tarjeta OP.GG -->
+          <article class="panel opgg-panel">
+            <div class="panel-header">
+              <div>
+                <span class="hub-kicker">PERFILES OFICIALES</span>
+                <h2 class="panel-title">Cuentas OP.GG de VladSuo</h2>
+              </div>
+              <a
+                id="multisearch-link"
+                href="https://op.gg/es/lol/multisearch/las?summoners=VladSuo%23CR7%2Cvladsuo+2%23CR7%2CVlaDzukill%23ISLA%E0%B8%84"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hud-btn hud-btn-gold"
+              >
+                <span>Multisearch LAS ↗</span>
+              </a>
+            </div>
+
+            <p class="opgg-intro">
+              Consulta las partidas recientes, builds probadas en SoloQ, runas situacionales y winrates reales de sus cuentas en LAS y Brasil.
+            </p>
+
+            <div id="opgg-accounts-grid" class="opgg-accounts-grid"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong class="footer-brand">VLADSUO MATCHUPS</strong>
+          <p class="footer-note">
+            Guía interactiva comunitaria inspirada en el formato Champion Select para mainear Vladimir, Yone y Yasuo.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.twitch.tv/vladsuo" target="_blank" rel="noopener noreferrer">Twitch</a>
+          <a
+            href="https://op.gg/es/lol/multisearch/las?summoners=VladSuo%23CR7%2Cvladsuo+2%23CR7%2CVlaDzukill%23ISLA%E0%B8%84"
+            target="_blank"
+            rel="noopener noreferrer"
+            >OP.GG LAS</a
+          >
+          <a href="https://op.gg/es/lol/summoners/br/VladSuo-Yasuo" target="_blank" rel="noopener noreferrer"
+            >OP.GG BR</a
+          >
+        </div>
+      </div>
+      <p class="riot-disclaimer">
+        VladSuo Matchups no está respaldado por Riot Games ni refleja las opiniones o puntos de vista de Riot Games ni de nadie involucrado oficialmente en la producción o gestión de League of Legends.
+      </p>
+    </footer>
+
+    <!-- Modal Selector de Skins -->
+    <div id="skin-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="skin-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="hub-kicker">PERSONALIZACIÓN</span>
+            <h2 id="skin-modal-title" class="panel-title">Elegir Skin de Fondo</h2>
+          </div>
+          <button type="button" id="close-skin-modal" class="clear-search-btn" aria-label="Cerrar selector de skins">
+            ✕
+          </button>
+        </div>
+        <div id="skin-grid" class="skin-grid"></div>
+      </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Scripts clásicos sin bundler para funcionar tanto en file:// como en GitHub Pages -->
+    <script defer src="js/ddragon.js"></script>
+    <script defer src="js/data/profile.js"></script>
+    <script defer src="js/data/vladimir.js"></script>
+    <script defer src="js/data/yone.js"></script>
+    <script defer src="js/data/yasuo.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
